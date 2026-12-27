@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="worksphere-api-url" content="" />
-  <title>WorkSphere — Modern Project &amp; Task Management</title>
+  <meta name="worksphere-api-url" content="https://worksphere-backend-26sc.onrender.com/api" />
+  <title>WorkSphere â€” Modern Project &amp; Task Management</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/worksphere-logo.svg" />
 
   <!-- Google Font: Inter -->
@@ -62,7 +62,7 @@
       <p class="hero-desc">
         Create your account, add your real projects, invite team members, and organize
         every task on a visual Kanban board. Everything you see reflects only the data
-        you create — zero sample clutter.
+        you create â€” zero sample clutter.
       </p>
 
       <div class="hero-actions">
@@ -196,7 +196,7 @@
       try {
         const health = await api.request('/health', { skipAuth: true, timeoutMs: 8000 });
         if (health && health.status === 'UP' && tag) {
-          tag.textContent = 'API Online · Ready';
+          tag.textContent = 'API Online Â· Ready';
         }
       } catch {
         if (tag) tag.textContent = 'API Offline';
@@ -224,10 +224,11 @@
         document.getElementById('landingProgressCount').textContent = `${prog} Task${prog === 1 ? '' : 's'}`;
         document.getElementById('landingCompletedCount').textContent = `${done} Task${done === 1 ? '' : 's'}`;
       } catch {
-        // Token may be expired — keep default landing display cleanly
+        // Token may be expired â€” keep default landing display cleanly
       }
     })();
   </script>
 
 </body>
 </html>
+
