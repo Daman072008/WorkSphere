@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="WorkSphere Logo">
+  <!-- Clean Rounded Navy Background -->
+  <rect width="128" height="128" rx="28" fill="#0f172a" />
+
+  <!-- Minimal Teal Sphere Ring -->
+  <circle cx="64" cy="64" r="38" stroke="#14b8a6" stroke-width="8" />
+
+  <!-- Simple Geometric 'W' -->
+  <path
+    d="M 41 53 L 52 79 L 64 59 L 76 79 L 87 53"
+    stroke="#ffffff"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,21 @@
+# Environment & Secrets (NEVER commit real credentials)
+.env
+backend/.env
+*.env.local
+
+# Local Database & Logs
+backend/data/
+*.mv.db
+*.trace.db
+*.log
+backend/error.txt
+
+# Build Outputs
+backend/target/
+
+# IDE & OS Files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

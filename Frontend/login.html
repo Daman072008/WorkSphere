@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="worksphere-api-url" content="" />
+  <title>Sign In — WorkSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/worksphere-logo.svg" />
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css?v=9" />
+  <link rel="stylesheet" href="css/login.css?v=9" />
+</head>
+<body class="login-page">
+
+  <main class="login-shell">
+    <!-- Left Branding Panel -->
+    <section class="login-brand-panel">
+      <div class="login-brand-top">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">
+            <img src="assets/images/worksphere-logo.svg" alt="WorkSphere Logo" />
+          </div>
+          <div class="brand-text">Work<span>Sphere</span></div>
+        </a>
+
+        <h1>
+          Manage projects with <span>clarity &amp; speed</span>.
+        </h1>
+        <p>
+          Create your WorkSphere account or sign in to access your real projects,
+          team members, and Kanban tasks — with zero fake sample data.
+        </p>
+
+        <div class="login-highlights">
+          <div class="login-highlight">
+            <div class="login-highlight-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+              <strong>Role-Tailored Workspace</strong>
+              <span>Admin, Manager &amp; Employee dashboards</span>
+            </div>
+          </div>
+
+          <div class="login-highlight">
+            <div class="login-highlight-icon">
+              <i class="fa-solid fa-bars-progress"></i>
+            </div>
+            <div>
+              <strong>Live Kanban Workflow</strong>
+              <span>Create, edit, drag &amp; complete real tasks</span>
+            </div>
+          </div>
+
+          <div class="login-highlight">
+            <div class="login-highlight-icon">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+              <strong>Saved in Supabase PostgreSQL</strong>
+              <span>Real cloud database powered by Spring Boot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand-footer">
+        <span>WorkSphere &bull; Secured by Spring Boot &amp; JWT</span>
+        <a href="index.html">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back Home
+        </a>
+      </div>
+    </section>
+
+    <!-- Right Auth Form Panel -->
+    <section class="login-form-panel">
+      <!-- Sign In / Create Account Tabs -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button type="button" id="tabSignup" class="auth-tab" role="tab" aria-selected="false">
+          Create Account
+        </button>
+      </div>
+
+      <div class="login-form-header">
+        <h2 id="authHeading">Sign in to WorkSphere</h2>
+        <p id="authSubheading">Enter your registered email and password to continue.</p>
+        <div id="loginServerStatus" class="server-status-bar">
+          <i class="fa-solid fa-circle"></i>
+          <span>Checking server connection...</span>
+        </div>
+      </div>
+
+      <!-- Validation Error Banner -->
+      <div id="loginAlert" class="form-alert" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="loginAlertText">Please check your details and try again.</span>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Work Email</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper has-toggle">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input
+              type="password"
+              id="password"
+              class="form-control"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              id="togglePassword"
+              class="password-toggle"
+              aria-label="Show password"
+              title="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block login-btn">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <i class="fa-solid fa-right-to-bracket btn-icon"></i>
+          <span id="loginBtnText">Sign In</span>
+        </button>
+
+        <p class="login-demo-note">
+          New to WorkSphere?
+          <a href="#" id="switchToSignupLink" class="forgot-link">Create an account</a>
+        </p>
+      </form>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <form id="signupForm" class="is-hidden" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="signupName">Full Name</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input
+              type="text"
+              id="signupName"
+              class="form-control"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signupEmail">Work Email</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input
+              type="email"
+              id="signupEmail"
+              class="form-control"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="signupRole">Role</label>
+            <select id="signupRole" class="form-control">
+              <option value="Admin">Admin</option>
+              <option value="Manager">Manager</option>
+              <option value="Employee">Employee</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupTitle">Job Title</label>
+            <input
+              type="text"
+              id="signupTitle"
+              class="form-control"
+              placeholder="e.g. Lead Developer"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signupPassword">Password</label>
+          <div class="input-wrapper has-toggle">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input
+              type="password"
+              id="signupPassword"
+              class="form-control"
+              placeholder="Minimum 6 characters"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              id="toggleSignupPassword"
+              class="password-toggle"
+              aria-label="Show password"
+              title="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-block login-btn">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <i class="fa-solid fa-user-plus btn-icon"></i>
+          <span id="signupBtnText">Create Account &amp; Open Workspace</span>
+        </button>
+
+        <p class="login-demo-note">
+          Already have an account?
+          <a href="#" id="switchToLoginLink" class="forgot-link">Sign in</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="forgotModalTitle">Reset Password</h3>
+        <button type="button" class="modal-close" id="closeForgotModal" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="forgotForm">
+        <div class="modal-body">
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">
+            For security, password resets must be handled by a Workspace Administrator via
+            the User Management panel (or after email reset SMTP is configured).
+            Contact your Admin with your registered email address below.
+          </p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="resetEmail">Registered Email</label>
+            <input
+              type="email"
+              id="resetEmail"
+              class="form-control"
+              placeholder="you@company.com"
+              required
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancelForgotBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Request Admin Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/config.js?v=9"></script>
+  <script src="js/login.js?v=9"></script>
+</body>
+</html>

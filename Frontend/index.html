@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="worksphere-api-url" content="" />
+  <title>WorkSphere — Modern Project &amp; Task Management</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/worksphere-logo.svg" />
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="css/style.css?v=9" />
+</head>
+<body class="landing-body">
+
+  <!-- Top Navigation -->
+  <header class="landing-nav">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-mark">
+        <img src="assets/images/worksphere-logo.svg" alt="WorkSphere Logo" />
+      </div>
+      <div class="brand-text">Work<span>Sphere</span></div>
+    </a>
+
+    <div class="landing-nav-actions">
+      <a href="login.html?mode=signup" class="btn btn-secondary btn-sm">
+        <i class="fa-solid fa-user-plus"></i>
+        Create Account
+      </a>
+      <a href="login.html" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Sign In
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="landing-hero">
+    <section>
+      <div class="hero-pill">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Smart Project &amp; Task Management Workspace
+      </div>
+
+      <h1 class="hero-title">
+        Plan, track, and ship every project inside <span>WorkSphere</span>.
+      </h1>
+
+      <p class="hero-desc">
+        Create your account, add your real projects, invite team members, and organize
+        every task on a visual Kanban board. Everything you see reflects only the data
+        you create — zero sample clutter.
+      </p>
+
+      <div class="hero-actions">
+        <a href="login.html?mode=signup" class="btn btn-primary">
+          Create Free Workspace
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="login.html" class="btn btn-navy">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Sign In
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <strong>3 Roles</strong>
+          <span>Admin, Manager &amp; Employee</span>
+        </div>
+        <div class="hero-metric">
+          <strong>Kanban</strong>
+          <span>Drag &amp; Move Task Board</span>
+        </div>
+        <div class="hero-metric">
+          <strong>100%</strong>
+          <span>Your Real Workspace Data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Workspace Status Card (reads real browser data only) -->
+    <aside class="hero-preview" aria-label="WorkSphere Workspace Overview">
+      <div class="preview-topbar">
+        <div class="preview-dots">
+          <i></i><i></i><i></i>
+        </div>
+        <span class="preview-tag">Live Workspace Status</span>
+      </div>
+
+      <div class="preview-body">
+        <div class="preview-kpis">
+          <div class="preview-kpi">
+            <small>Projects</small>
+            <strong id="landingProjectsCount">0</strong>
+          </div>
+          <div class="preview-kpi">
+            <small>Team Members</small>
+            <strong id="landingTeamCount">0</strong>
+          </div>
+          <div class="preview-kpi">
+            <small>Tasks Done</small>
+            <strong id="landingDoneCount">0%</strong>
+          </div>
+        </div>
+
+        <div class="preview-columns">
+          <div class="preview-col">
+            <div class="preview-col-title">To Do</div>
+            <div class="preview-task">
+              <h4 id="landingTodoCount">0 Tasks</h4>
+              <span>Waiting to start</span>
+            </div>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-col-title">In Progress</div>
+            <div class="preview-task warn">
+              <h4 id="landingProgressCount">0 Tasks</h4>
+              <span>Currently active</span>
+            </div>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-col-title">Done</div>
+            <div class="preview-task done">
+              <h4 id="landingCompletedCount">0 Tasks</h4>
+              <span>Completed items</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Feature Highlights -->
+  <section class="landing-features">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fa-solid fa-user-shield"></i>
+      </div>
+      <h3>Role-Based Dashboards</h3>
+      <p>
+        Create accounts as Admin, Manager, or Employee and see live metrics calculated
+        directly from your workspace records.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fa-solid fa-table-columns"></i>
+      </div>
+      <h3>Interactive Kanban Board</h3>
+      <p>
+        Add, edit, delete, filter, drag-and-drop, or move real tasks smoothly across
+        To Do, In Progress, and Done columns.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="fa-solid fa-users-gear"></i>
+      </div>
+      <h3>Projects &amp; Team Hub</h3>
+      <p>
+        Create projects, manage progress percentages and deadlines, and add or edit
+        real team members from one unified dashboard.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    &copy; 2026 WorkSphere &mdash; Project &amp; Task Management Workspace
+  </footer>
+
+  <!-- Live backend status check (no dummy data or local password storage) -->
+  <script src="js/config.js?v=9"></script>
+  <script>
+    (async function () {
+      const api = window.WorkSphereAPI;
+      const tag = document.querySelector('.preview-tag');
+      try {
+        const health = await api.request('/health', { skipAuth: true, timeoutMs: 8000 });
+        if (health && health.status === 'UP' && tag) {
+          tag.textContent = 'API Online · Ready';
+        }
+      } catch {
+        if (tag) tag.textContent = 'API Offline';
+        return;
+      }
+
+      // If already signed in, populate real workspace metrics on the landing card
+      if (!api.getToken()) return;
+      try {
+        const [projects, team, tasks] = await Promise.all([
+          api.request('/projects'),
+          api.request('/users'),
+          api.request('/tasks')
+        ]);
+        const totalTasks = (tasks || []).length;
+        const todo = (tasks || []).filter((t) => api.formatTaskStatus(t.status) === 'todo').length;
+        const prog = (tasks || []).filter((t) => api.formatTaskStatus(t.status) === 'progress').length;
+        const done = (tasks || []).filter((t) => api.formatTaskStatus(t.status) === 'done').length;
+        const donePct = totalTasks ? Math.round((done / totalTasks) * 100) : 0;
+
+        document.getElementById('landingProjectsCount').textContent = (projects || []).length;
+        document.getElementById('landingTeamCount').textContent = (team || []).length;
+        document.getElementById('landingDoneCount').textContent = `${donePct}%`;
+        document.getElementById('landingTodoCount').textContent = `${todo} Task${todo === 1 ? '' : 's'}`;
+        document.getElementById('landingProgressCount').textContent = `${prog} Task${prog === 1 ? '' : 's'}`;
+        document.getElementById('landingCompletedCount').textContent = `${done} Task${done === 1 ? '' : 's'}`;
+      } catch {
+        // Token may be expired — keep default landing display cleanly
+      }
+    })();
+  </script>
+
+</body>
+</html>
